@@ -3,803 +3,700 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cozy Spaces & Finds — Warm Home Inspiration & Interior Guides</title>
-  <meta name="description" content="Curated cozy home inspiration, warm kitchen ideas, relaxing bedrooms, aesthetic desk setups, and morning coffee corners." />
-
-  <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+  <title>Cozy Spaces &amp; Finds — Warm Interiors &amp; Everyday Inspiration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF8F5',
-            linen: '#F2EDE6',
-            charcoal: '#2C2926',
-            muted: '#6E675F',
-            terracotta: '#8C6B53',
-            terracottaDark: '#735641',
-            sage: '#7D8A7B',
-            borderWarm: '#E6DFD6'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE9;
+      --text: #2C2926;
+      --muted: #6E655E;
+      --accent: #9E6B55;
+      --sage: #6C7D6B;
+      --border: #E7E0D6;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(44, 41, 38, 0.05);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: #FAF8F5;
-      color: #2C2926;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    .font-editorial {
+
+    h1, h2, h3, .brand {
       font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
     }
-    /* Smooth fade transition when switching views */
-    .view-section {
-      animation: fadeIn 0.35s ease-out;
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    /* Subtle image zoom on cards */
-    .img-zoom {
-      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
     }
-    .group:hover .img-zoom {
+
+    .brand {
+      font-size: 1.35rem;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--sage);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* AdSense placeholder */
+    .ad-slot {
+      margin: 32px auto;
+      padding: 20px;
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Category Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      padding-bottom: 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-img-wrap img {
       transform: scale(1.04);
     }
-    /* Active nav indicator */
-    .nav-link.active {
-      color: #8C6B53;
-      position: relative;
+
+    .card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
     }
-    .nav-link.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -4px;
-      height: 1.5px;
-      background-color: #8C6B53;
-      border-radius: 9999px;
+
+    .card-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Article / Category View */
+    .article-view {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    .article-header {
+      margin-bottom: 28px;
+    }
+
+    .article-header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.18;
+      margin: 10px 0 12px;
+    }
+
+    .article-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .article-hero {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .article-intro {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .article-section {
+      margin-bottom: 26px;
+    }
+
+    .article-section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .article-section p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Gallery Grid inside Article */
+    .gallery-heading {
+      font-size: 1.5rem;
+      margin: 40px 0 18px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Static Pages (About, Contact, Privacy) */
+    .page-view {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+
+    .page-view h1 {
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+    }
+
+    .page-view h2 {
+      font-size: 1.35rem;
+      margin: 26px 0 10px;
+    }
+
+    .page-view p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.97rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 680px) {
+      .nav-wrap {
+        height: auto;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav { gap: 14px; }
+      .hero { padding: 40px 0 28px; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- ===================== HEADER ===================== -->
-  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-borderWarm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- Brand Logo -->
-        <a href="#home" data-route="home" class="flex items-center gap-2.5 group">
-          <span class="w-8 h-8 rounded-full bg-terracotta/15 border border-terracotta/30 flex items-center justify-center text-terracotta font-editorial text-sm font-semibold">
-            CS
-          </span>
-          <span class="font-editorial text-xl sm:text-2xl tracking-tight text-charcoal group-hover:text-terracotta transition-colors">
-            Cozy Spaces &amp; Finds
-          </span>
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-muted" aria-label="Main navigation">
-          <a href="#home" data-route="home" class="nav-link hover:text-charcoal transition-colors">Home</a>
-          <a href="#kitchens" data-route="kitchens" class="nav-link hover:text-charcoal transition-colors">Kitchens</a>
-          <a href="#living-rooms" data-route="living-rooms" class="nav-link hover:text-charcoal transition-colors">Living Rooms</a>
-          <a href="#home-office" data-route="home-office" class="nav-link hover:text-charcoal transition-colors">Home Office</a>
-          <a href="#bedrooms" data-route="bedrooms" class="nav-link hover:text-charcoal transition-colors">Bedrooms</a>
-          <a href="#coffee-corners" data-route="coffee-corners" class="nav-link hover:text-charcoal transition-colors">Coffee Corners</a>
-          <a href="#about" data-route="about" class="nav-link hover:text-charcoal transition-colors">About</a>
-        </nav>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-charcoal hover:bg-linen transition-colors" aria-label="Toggle Menu" aria-expanded="false">
-          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-borderWarm bg-cream">
-      <nav class="px-4 py-4 flex flex-col gap-1 text-base font-medium text-charcoal">
-        <a href="#home" data-route="home" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Home</a>
-        <a href="#kitchens" data-route="kitchens" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Kitchens</a>
-        <a href="#living-rooms" data-route="living-rooms" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Living Rooms</a>
-        <a href="#home-office" data-route="home-office" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Home Office</a>
-        <a href="#bedrooms" data-route="bedrooms" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Bedrooms</a>
-        <a href="#coffee-corners" data-route="coffee-corners" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Coffee Corners</a>
-        <div class="my-2 border-t border-borderWarm"></div>
-        <a href="#about" data-route="about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">About Us</a>
-        <a href="#contact" data-route="contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Contact</a>
-        <a href="#privacy" data-route="privacy" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-linen transition-colors">Privacy Policy</a>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">Cozy Spaces <span>&amp; Finds</span></a>
+      <nav id="top-nav">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#kitchens" data-route="kitchens">Kitchens</a>
+        <a href="#living-rooms" data-route="living-rooms">Living Rooms</a>
+        <a href="#home-office" data-route="home-office">Home Office</a>
+        <a href="#bedrooms" data-route="bedrooms">Bedrooms</a>
+        <a href="#coffee-corners" data-route="coffee-corners">Coffee Corners</a>
       </nav>
     </div>
   </header>
 
-  <!-- ===================== MAIN CONTENT ===================== -->
-  <main id="app-content" class="flex-grow">
-    <!-- Dynamic views are rendered here by JavaScript -->
-  </main>
+  <main id="app" class="container"></main>
 
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="bg-linen/80 border-t border-borderWarm mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-        <!-- Brand Summary -->
-        <div>
-          <a href="#home" data-route="home" class="font-editorial text-2xl text-charcoal">Cozy Spaces &amp; Finds</a>
-          <p class="mt-3 text-sm text-muted leading-relaxed max-w-xs">
-            A calm digital journal dedicated to warm minimalism, natural textures, soft lighting, and slow living inspiration for everyday homes.
-          </p>
-          <a href="https://www.pinterest.com/c0zyspacesfinds/" target="_blank" rel="noopener noreferrer"
-             class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-terracotta hover:text-terracottaDark transition-colors">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
-            </svg>
-            Follow @c0zyspacesfinds
-          </a>
-        </div>
-
-        <!-- Room Guides -->
-        <div>
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-charcoal/80 mb-3">Explore Spaces</h3>
-          <ul class="space-y-2 text-sm text-muted">
-            <li><a href="#kitchens" data-route="kitchens" class="hover:text-terracotta transition-colors">Cozy Kitchens</a></li>
-            <li><a href="#living-rooms" data-route="living-rooms" class="hover:text-terracotta transition-colors">Warm Living Rooms</a></li>
-            <li><a href="#home-office" data-route="home-office" class="hover:text-terracotta transition-colors">Aesthetic Desk Setups</a></li>
-            <li><a href="#bedrooms" data-route="bedrooms" class="hover:text-terracotta transition-colors">Relaxing Bedrooms</a></li>
-            <li><a href="#coffee-corners" data-route="coffee-corners" class="hover:text-terracotta transition-colors">Coffee Corners</a></li>
-          </ul>
-        </div>
-
-        <!-- Legal & Info (Required for AdSense) -->
-        <div>
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-charcoal/80 mb-3">Information</h3>
-          <ul class="space-y-2 text-sm text-muted">
-            <li><a href="#about" data-route="about" class="hover:text-terracotta transition-colors">About Us</a></li>
-            <li><a href="#contact" data-route="contact" class="hover:text-terracotta transition-colors">Contact</a></li>
-            <li><a href="#privacy" data-route="privacy" class="hover:text-terracotta transition-colors">Privacy Policy</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mt-10 pt-6 border-t border-borderWarm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-        <p>&copy; 2026 Cozy Spaces &amp; Finds. All rights reserved.</p>
-        <p>Curated inspiration for warm, lived-in homes.</p>
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Cozy Spaces &amp; Finds. Curated warm home inspiration.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy Policy</a>
       </div>
     </div>
   </footer>
 
-  <!-- ===================== APPLICATION DATA & ROUTER ===================== -->
   <script>
-    /**
-     * Reusable AdSense-Ready Placeholder HTML
-     * Replace this block with your Google AdSense <ins> code once approved.
-     */
-    function renderAdPlaceholder(label = 'Advertisement Space — AdSense Ready') {
-      return `
-        <div class="my-10 sm:my-12 w-full">
-          <div class="border border-dashed border-terracotta/35 bg-linen/50 rounded-2xl py-8 px-4 text-center">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-muted/70 mb-1">Sponsored</span>
-            <p class="text-xs sm:text-sm text-muted font-medium">${label}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    /**
-     * Helper for fallback image handling so no broken images ever appear.
-     */
-    function imgFallback(text) {
-      return `this.onerror=null;this.src='https://placehold.co/800x1000/E6DFD6/6E675F?text=${encodeURIComponent(text)}';`;
-    }
-
-    /**
-     * Editorial Categories & Full Guides
-     * To plug in your own Cloudinary images, simply replace the `img` URLs below.
-     */
     const CATEGORIES = {
-      kitchens: {
+      'kitchens': {
         id: 'kitchens',
         title: 'Cozy Kitchens',
         shortTitle: 'Kitchens',
         tag: 'Kitchen Design',
         readTime: '4 min read',
         excerpt: 'Warm wood accents, muted sage cabinetry, open shelving, and soft countertop lighting for the heart of the home.',
-        heroImg: 'https://placehold.co/1000x650/D7C9B8/2C2926?text=Warm+Cozy+Kitchen',
-        intro: 'A truly cozy kitchen rarely feels sterile or overly polished. Instead, it welcomes you in with warm natural tones, tactile ceramics, soft under-cabinet lighting, and small everyday rituals left thoughtfully on display.',
+        heroImg: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543839/Warm_kitchen_with_sunlight_77eb0681_ejwv1u.jpg',
+        intro: 'A truly cozy kitchen rarely feels sterile or overly polished. Instead, it welcomes you in with warm natural tones, tactile ceramics, soft under-cabinet lighting, and small everyday rituals visible on the counter.',
         sections: [
           {
             heading: '1. Choose Warm, Grounded Color Palettes',
-            text: 'If bright white cabinets feel too stark, shift toward warm cream, oatmeal beige, muted taupe, or earthy sage green. These shades soften natural daylight and create an inviting backdrop that pairs effortlessly with brass hardware and raw oak cutting boards.'
+            text: 'If bright white cabinets feel too stark, shift toward warm cream, oatmeal beige, muted taupe, or earthy sage green. These shades soften natural daylight and create an inviting backdrop for wooden cutting boards and brass hardware.'
           },
           {
             heading: '2. Layer Soft Lighting Beyond the Ceiling',
-            text: 'Overhead recessed lights are useful for prepping food, but they rarely feel relaxing in the evening. Add a small pleated table lamp on a quiet corner of the counter, warm LED strips beneath floating shelves, and glass pendants over the island using 2700K warm-white bulbs.'
+            text: 'Overhead recessed lights are useful for prepping food, but they rarely feel relaxing in the evening. Add a small pleated table lamp on a quiet corner of the counter, warm sconces beside open shelves, or subtle LED strips under upper cabinets.'
           },
           {
             heading: '3. Style Open Shelves with Everyday Pieces',
-            text: 'Open shelving works best when it stays practical and uncluttered. Group stoneware mugs, stacked linen napkins, wooden salt cellars, and clear glass jars of dry goods together. Mixing matte ceramics with organic wood instantly breaks up hard kitchen lines.'
+            text: 'Open shelving works best when it stays practical and uncluttered. Group stoneware mugs, stacked linen napkins, wooden salt cellars, and clear glass jars of dry goods together so your shelves feel calm rather than crowded.'
           },
           {
             heading: '4. Bring in Texture & Natural Greenery',
-            text: 'A vintage-style woven runner rug in front of the sink adds warmth underfoot and introduces subtle pattern. Finish the space with a small potted herb—like rosemary or thyme—on the windowsill, or a few freshly clipped branches in a textured stoneware vase.'
+            text: 'A vintage-style woven runner rug in front of the sink adds warmth underfoot and introduces subtle pattern. Finish the space with a small potted herb like rosemary or thyme on a sunny windowsill.'
           }
         ],
         gallery: [
-          { img: 'https://placehold.co/600x750/D9CEBF/2C2926?text=Sage+Cabinets+%26+Oak', caption: 'Muted sage cabinetry paired with warm oak countertops and soft linen curtains.' },
-          { img: 'https://placehold.co/600x750/C8B9A6/2C2926?text=Open+Shelf+Ceramics', caption: 'Open wood shelving styled with everyday stoneware bowls and matte pitchers.' },
-          { img: 'https://placehold.co/600x750/DFD3C3/2C2926?text=Warm+Counter+Lamp', caption: 'A small ceramic counter lamp creates an effortless evening glow.' }
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543839/Warm_kitchen_with_sunlight_77eb0681_ejwv1u.jpg', caption: 'Muted sage cabinetry paired with warm oak countertops and soft natural light.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543838/Kitchen_counter_with_herbs_bc0758e9_mloiac.jpg', caption: 'Cream beadboard walls, brass faucet, and fresh potted herbs on the windowsill.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543837/Cozy_small_apartment_kitchen_3fc1e7bc_ox4osc.jpg', caption: 'Warm beige apartment kitchen with an oak dining table by the window.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543838/Kitchen_island_with_wooden_stools_9f11a6f1_mlukna.jpg', caption: 'Rustic wooden stools and woven pendant lights over a sunlit kitchen island.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543838/Kitchen_with_walnut_wood_cabinets_10c6f84f_pzeljz.jpg', caption: 'Natural walnut cabinetry paired with honed marble and olive branches.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543835/Coffee_corner_in_kitchen_alcove_bc6ae911_merngb.jpg', caption: 'A quiet sunlit kitchen alcove styled with stoneware cups and a French press.' }
         ]
       },
       'living-rooms': {
         id: 'living-rooms',
-        title: 'Warm Living Rooms',
+        title: 'Cozy Living Rooms',
         shortTitle: 'Living Rooms',
         tag: 'Living Spaces',
-        readTime: '4 min read',
-        excerpt: 'Plush linen sofas, layered wool throws, ambient corner lamps, and natural wood tones made for slow evenings.',
-        heroImg: 'https://placehold.co/1000x650/C9BCA9/2C2926?text=Warm+Living+Room',
-        intro: 'The living room is where we exhale at the end of the day. Creating a warm, lived-in atmosphere is less about buying expensive furniture and more about layering textures, balancing natural light, and softening sharp corners.',
+        readTime: '5 min read',
+        excerpt: 'Plush linen sofas, stone fireplaces, layered rugs, and lived-in reading corners built for slow evenings.',
+        heroImg: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543833/Apartment_living_room_with_sofa_61131a9a_m7rdsw.jpg',
+        intro: 'The most memorable living rooms are designed around comfort first. By pairing soft, tactile upholstery with natural wood, warm lamps, and personal details like books and framed prints, even a compact apartment can feel calm and grounded.',
         sections: [
           {
-            heading: '1. Master the Art of Layered Textiles',
-            text: 'Comfort begins with touch. Combine a neutral linen or bouclé sofa with pillows in contrasting textures—think chunky knit wool, washed cotton, and muted velvet in terracotta, olive, or warm sand. Drape a lightweight throw over one armrest so the room feels ready to be lived in.'
+            heading: '1. Anchor the Room with a Large Natural Rug',
+            text: 'Woven jute, wool, or faded vintage rugs pull seating areas together and soften acoustics. Letting at least the front legs of your sofa and armchairs sit on the rug instantly makes the room feel cohesive.'
           },
           {
-            heading: '2. Create Pools of Warm Evening Light',
-            text: 'Rather than relying on a single bright ceiling fixture, place three to four smaller light sources around the room: a floor lamp next to the reading chair, a ceramic table lamp on the sideboard, and unscented beeswax candles on the coffee table.'
+            heading: '2. Mix Earthy Neutrals with One Deep Accent',
+            text: 'Start with a forgiving base of oatmeal linen, cream plaster, and warm oak. Then introduce depth through a single rich tone—like an olive green velvet armchair, dark walnut coffee table, or matte terracotta cushions.'
           },
           {
-            heading: '3. Ground the Seating Area with a Rug',
-            text: 'A generously sized area rug anchors the entire room and softens acoustics. Wool, jute, or vintage-inspired low-pile rugs in faded earth tones bring visual warmth and tie together mismatched wooden furniture pieces.'
-          },
-          {
-            heading: '4. Curate Meaningful Wall Art & Books',
-            text: 'Blank walls can feel cold, while overly busy gallery walls can feel chaotic. Aim for framed botanical prints, soft landscape sketches, or warm neutral photography. Stack a few hardcover books on the coffee table topped with a stoneware dish or small brass candle snuffer.'
+            heading: '3. Create Dedicated Quiet Corners',
+            text: 'A comfortable armchair next to a tall window, paired with a small wooden side table and a floor lamp, transforms an unused corner into the best seat in the house.'
           }
         ],
         gallery: [
-          { img: 'https://placehold.co/600x750/CFC1AF/2C2926?text=Linen+Sofa+%26+Throws', caption: 'Deep linen seating layered with earthy pillows and woven wool blankets.' },
-          { img: 'https://placehold.co/600x750/B9C0B5/2C2926?text=Reading+Corner', caption: 'A quiet armchair tucked beside a tall window and warm brass floor lamp.' },
-          { img: 'https://placehold.co/600x750/DCD2C6/2C2926?text=Coffee+Table+Styling', caption: 'Low oak coffee table styled with design books, ceramic tray, and tapers.' }
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543833/Apartment_living_room_with_sofa_61131a9a_m7rdsw.jpg', caption: 'Plush oatmeal linen sectional sofa with a rustic wooden coffee table.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543837/Cozy_living_room_with_fireplace_cdb1a490_ncjptu.jpg', caption: 'Stone fireplace framed by built-in wooden bookshelves and a deep olive armchair.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543838/Living_room_and_dining_space_197088ec_tdt4uh.jpg', caption: 'Open living room and dining nook bathed in soft afternoon sunlight.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543839/Reading_corner_with_book_and_8a719972_btwuzt.jpg', caption: 'Sunlit reading corner by a casement window with a cream armchair and wool throw.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543836/Cozy_living_room_interior_view_737dee75_ge0w4t.jpg', caption: 'Open wooden shelf room divider filled with books, pottery, and trailing greenery.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543837/Cozy_living_room_with_piano_450aacbc_h94mvk.jpg', caption: 'Lived-in living space anchored by a vintage upright piano and sage sofa.' }
         ]
       },
       'home-office': {
         id: 'home-office',
-        title: 'Aesthetic Desk Setups',
+        title: 'Home Office & Desk Ideas',
         shortTitle: 'Home Office',
         tag: 'Workspaces',
         readTime: '4 min read',
-        excerpt: 'Calm, clutter-free wooden desks, warm task lighting, and inspiring natural touches for focused, peaceful work.',
-        heroImg: 'https://placehold.co/1000x650/D1C7BA/2C2926?text=Aesthetic+Home+Office',
-        intro: 'Working from home feels completely different when your desk inspires calm rather than stress. By trading harsh plastic accessories for warm wood, soft paper textures, and thoughtful lighting, a workspace can blend naturally into a cozy home.',
+        excerpt: 'Calm, sunlit wooden desks, warm brass lamps, and clutter-free study nooks that make focusing effortless.',
+        heroImg: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543836/Cozy_home_office_desk_setup_c1935c70_kcqazh.jpg',
+        intro: 'Working from home feels far less draining when your desk blends naturally into the rest of your space. Skip harsh office furniture in favor of solid wood surfaces, linen chairs, natural daylight, and a few inspiring objects.',
         sections: [
           {
-            heading: '1. Start with a Natural Desk Surface',
-            text: 'A solid wood desk—or a warm walnut desk mat over a simpler surface—immediately lowers the visual noise of cables and screens. Keep only daily essentials within reach: your laptop, a notebook, a favorite pen, and a coaster for morning tea or coffee.'
+            heading: '1. Face the Window Whenever Possible',
+            text: 'Positioning your desk directly in front of or beside a window gives you natural light throughout the day and reduces eye strain during long stretches at the screen.'
           },
           {
-            heading: '2. Prioritize Gentle Task Lighting',
-            text: 'Glare-free desk lighting reduces eye strain and makes late-afternoon work sessions feel peaceful. Choose a warm-toned architectural desk lamp or a pleated shade lamp positioned to the side of your monitor, ideally near a natural window.'
+            heading: '2. Keep Surfaces Tactile and Simple',
+            text: 'A ceramic mug, a stacked notebook, a wooden tray, and a single brass task lamp bring warmth to a modern laptop setup without creating visual clutter.'
           },
           {
-            heading: '3. Hide Cables & Visual Clutter',
-            text: 'Even the prettiest desk feels hectic when tangled cords hang underneath. Use simple under-desk cable trays, woven storage baskets for chargers, and neutral linen boxes to keep stationery and notebooks neatly tucked away.'
-          },
-          {
-            heading: '4. Add a Personal, Calming Backdrop',
-            text: 'A cork pinboard with postcards, muted fabric swatches, and handwritten reminders adds quiet character without feeling corporate. A trailing pothos plant or framed print on the wall completes a workspace you genuinely enjoy sitting at.'
+            heading: '3. Use Shelving to Frame the Space',
+            text: 'Floating oak shelves or built-in bookcases behind or beside your desk add personality through vintage books, small potted plants, and framed botanical prints.'
           }
         ],
         gallery: [
-          { img: 'https://placehold.co/600x750/CFC3B4/2C2926?text=Wooden+Desk+%26+Window', caption: 'Natural daylight streaming across a minimalist oak desk and woven chair.' },
-          { img: 'https://placehold.co/600x750/C2C8BE/2C2926?text=Cork+Board+Inspiration', caption: 'A warm cork pinboard layered with calm paper notes and neutral prints.' },
-          { img: 'https://placehold.co/600x750/DFD6CA/2C2926?text=Evening+Desk+Lamp', caption: 'Soft 2700K desk lamp lighting creates focus during quiet evening hours.' }
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543836/Cozy_home_office_desk_setup_c1935c70_kcqazh.jpg', caption: 'Solid walnut desk placed by a tall sheer-curtained window.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543838/Desk_setup_in_apartment_corner_f98b5be1_cbhflc.jpg', caption: 'Small apartment desk corner warmed up with a glowing brass table lamp.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543836/Cozy_home_office_workspace_4536c470_epgjs7.jpg', caption: 'Creative home office lined with warm built-in wooden bookshelves.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543839/Sunlit_study_nook_in_alcove_092e18db_kj3ui2.jpg', caption: 'Compact study nook tucked into an alcove with muted blue-gray walls.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543838/Home_office_desk_with_lamp_68cb366c_b9rrcz.jpg', caption: 'Vintage writing desk paired with a leather journal and warm desk lamp.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Apartment_workspace_beside_window_d0a36dd9_q5vlmf.jpg', caption: 'Light wood desk beside a bright window overlooking soft green trees.' }
         ]
       },
-      bedrooms: {
+      'bedrooms': {
         id: 'bedrooms',
         title: 'Relaxing Bedrooms',
         shortTitle: 'Bedrooms',
-        tag: 'Bedrooms',
+        tag: 'Bedroom Aesthetics',
         readTime: '4 min read',
-        excerpt: 'Breathable washed linen bedding, muted earth tones, sheer curtains, and calm nightstand styling for restful sleep.',
-        heroImg: 'https://placehold.co/1000x650/BEC5BC/2C2926?text=Relaxing+Bedroom',
-        intro: 'A relaxing bedroom should feel like a quiet retreat from the outside world. Soft textures, breathable fabrics, and uncluttered surfaces gently signal to your mind that it is time to slow down and rest.',
+        excerpt: 'Soft layered linen bedding, muted earthy walls, and gentle evening lighting designed for restful sleep.',
+        heroImg: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Bedding_in_cozy_bedroom_4b637871_qfcahp.jpg',
+        intro: 'A restorative bedroom is built from quiet layers rather than bold contrasts. Wrinkled linen sheets, warm wooden furniture, sheer curtains, and low bedside lamps work together to create an instant sense of calm.',
         sections: [
           {
-            heading: '1. Invest in Soft, Breathable Bedding',
-            text: 'Nothing transforms a bedroom faster than layered bedding. Washed linen or organic cotton percale in muted shades—such as oat, dusty sage, warm clay, or slate blue—looks effortlessly relaxed even without ironing and grows softer with every wash.'
+            heading: '1. Layer Bedding in Complementary Neutrals',
+            text: 'Combine crisp cream sheets with a taupe or oatmeal duvet and a chunky knit throw blanket at the foot of the bed. Slightly varied textures add depth even when staying within one soft color family.'
           },
           {
-            heading: '2. Soften Daylight with Sheer Curtains',
-            text: 'Hang floor-to-ceiling sheer linen curtains slightly wider than the window frame to let gentle morning light filter through. Layering them with heavier blackout drapes adds both softness and better sleep quality.'
+            heading: '2. Soften the Walls with Muted Tones',
+            text: 'Dusty sage, warm plaster beige, or soft slate blue naturally lower the energy of a bedroom and look especially soothing in early morning light.'
           },
           {
-            heading: '3. Keep Nightstands Calm & Intentional',
-            text: 'Limit your bedside table to a warm reading lamp, a glass carafe for water, your current book, and one small decorative dish for rings or lip balm. Keeping clutter off the nightstand helps the room feel open and serene.'
-          },
-          {
-            heading: '4. Balance Warm Woods & Muted Walls',
-            text: 'If you prefer painted walls, soft sage gray, muted blue-gray, or creamy alabaster pair wonderfully with honey oak nightstands and natural woven light pendants. Add a plush bedside rug so your feet land on warmth every morning.'
+            heading: '3. Prioritize Warm Bedside Glow',
+            text: 'A ceramic bedside lamp or brass wall sconce fitted with a warm bulb replaces harsh overhead lighting and sets the tone for winding down.'
           }
         ],
         gallery: [
-          { img: 'https://placehold.co/600x750/BAC2B8/2C2926?text=Washed+Linen+Bedding', caption: 'Layered oatmeal and muted sage linen bedding in soft morning light.' },
-          { img: 'https://placehold.co/600x750/D5CABD/2C2926?text=Calm+Nightstand', caption: 'A simple oak bedside table with a pleated lamp and favorite paperback.' },
-          { img: 'https://placehold.co/600x750/C6CFD6/2C2926?text=Soft+Blue-Gray+Walls', caption: 'Dusty blue-gray bedroom walls balanced by crisp cream trim and sheer drapes.' }
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Bedding_in_cozy_bedroom_4b637871_qfcahp.jpg', caption: 'Layered beige and cream linen bedding filtered through morning sheer curtains.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543836/Cozy_bedroom_with_green_walls_860d6563_dytvqp.jpg', caption: 'Muted sage green walls paired with a white iron bed frame and jute rug.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Attic_bedroom_with_wooden_beams_0669a0b8_upm4nv.jpg', caption: 'Attic bedroom with exposed timber beams and warm terracotta accent pillows.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Bedroom_corner_with_armchair_and__09b0f745_wft9ci.jpg', caption: 'Quiet bedroom corner with a cream bouclé armchair and dried stems.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543836/Cozy_bedroom_with_bed_and_46b0b99b_ymiuek.jpg', caption: 'Dusty blue accent wall framed by a warm wood headboard and bedside sconce.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543840/Warm_rustic_bedroom_interior_e78d0b64_tn5r6f.jpg', caption: 'Rustic wood-paneled bedroom glowing softly in warm evening lamplight.' }
         ]
       },
       'coffee-corners': {
         id: 'coffee-corners',
-        title: 'Coffee Corners',
+        title: 'Home Coffee Corners',
         shortTitle: 'Coffee Corners',
         tag: 'Morning Rituals',
         readTime: '3 min read',
-        excerpt: 'Dedicated home coffee bars, handmade ceramic mugs, wooden trays, and cozy nooks that elevate your morning routine.',
-        heroImg: 'https://placehold.co/1000x650/C7B299/2C2926?text=Home+Coffee+Corner',
-        intro: 'You do not need a large kitchen or an espresso bar to create a charming home coffee corner. Even a narrow sideboard, a corner of the countertop, or a small floating shelf can turn your daily cup into a calming morning ritual.',
+        excerpt: 'Dedicated home cafe setups with ceramic mugs, warm wooden trays, brass hooks, and slow morning sunlight.',
+        heroImg: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Coffee_bar_on_wooden_sideboard_f0f5f968_bnxgvw.jpg',
+        intro: 'You do not need a large kitchen to enjoy a cafe-worthy morning corner. Even a narrow sideboard, a small bistro table by the window, or a section of countertop can become the most inviting spot in your home.',
         sections: [
           {
-            heading: '1. Group Everything on a Simple Tray',
-            text: 'A wooden, marble, or woven tray immediately defines your coffee zone and keeps it feeling intentional. Place your French press or pour-over dripper, coffee beans in an airtight canister, and a small glass syrup bottle neatly together.'
+            heading: '1. Group Everything on a Wooden Tray',
+            text: 'A single walnut or oak tray neatly anchors your pour-over dripper, coffee beans, linen napkin, and favorite ceramic mug so the setup looks intentional.'
           },
           {
-            heading: '2. Display Favorite Handmade Mugs',
-            text: 'Swap mismatched novelty mugs for three or four tactile stoneware cups in warm cream, speckled beige, or muted clay. Hang them on small brass hooks beneath a shelf or stack them gently beside your kettle for easy reach.'
+            heading: '2. Display Handmade Ceramics',
+            text: 'Hanging speckled stoneware mugs from a brass rail or stacking them on floating wood shelves turns everyday drinkware into subtle wall decor.'
           },
           {
-            heading: '3. Add Soft Morning Light & Art',
-            text: 'Place a tiny rechargeable lamp or tapered candle nearby for rainy mornings when the sun feels far away. A small framed vintage print, recipe card, or hand-lettered menu tucked behind the coffee maker brings quiet café charm.'
-          },
-          {
-            heading: '4. Keep the Routine Clutter-Free',
-            text: 'Store extra filters, backup bags of beans, and descaling supplies inside a drawer or basket below the counter. When only your daily tools stay on display, making coffee feels effortless and peaceful.'
+            heading: '3. Chase the Morning Light',
+            text: 'Placing a small bistro table or espresso station near a sunny window creates a warm daily ritual before the rush of the day begins.'
           }
         ],
         gallery: [
-          { img: 'https://placehold.co/600x750/C4B09A/2C2926?text=Wooden+Coffee+Tray', caption: 'A walnut tray organizing pour-over essentials and airtight ceramic canisters.' },
-          { img: 'https://placehold.co/600x750/DCD3C7/2C2926?text=Speckled+Stoneware+Mugs', caption: 'Handmade speckled ceramic mugs arranged on a warm timber floating shelf.' },
-          { img: 'https://placehold.co/600x750/B9C0B5/2C2926?text=Rainy+Morning+Corner', caption: 'Soft morning light and greenery turn a tiny countertop into a home café.' }
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Coffee_bar_on_wooden_sideboard_f0f5f968_bnxgvw.jpg', caption: 'Compact espresso machine and stacked ceramic mugs on a warm wooden sideboard.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543834/Coffee_and_pastries_on_table_05ecedff_kebu08.jpg', caption: 'Built-in wooden kitchen nook styled for morning coffee and fresh pastries.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543840/Mugs_and_open_book_on_1e173b43_m43qal.jpg', caption: 'Two steaming ceramic mugs and an open book by a sunlit apartment window.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543835/Coffee_station_on_green_cabinet_d7827e59_ipjtbx.jpg', caption: 'Sage green coffee station with a matte black kettle and brass mug hooks.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543835/Coffee_corner_in_cozy_apartment_033ff199_sbtvfs.jpg', caption: 'Close-up wooden coffee tray with a ceramic pour-over dripper and warm lamp.' },
+          { img: 'https://res.cloudinary.com/dt9adxcu5/image/upload/v1797543838/Home_cafe_corner_with_espresso_16799c7d_ex3faq.jpg', caption: 'Vintage console table styled as a home cafe corner with woven basket storage.' }
         ]
       }
     };
 
-    const CATEGORY_LIST = Object.values(CATEGORIES);
+    const app = document.getElementById('app');
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    /**
-     * Render the Home Page
-     */
-    function renderHomeView() {
-      return `
-        <div class="view-section">
-          <!-- Hero Section -->
-          <section class="relative overflow-hidden border-b border-borderWarm bg-linen/45">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-              <span class="inline-block px-3.5 py-1 rounded-full bg-sage/15 text-sage text-xs font-semibold uppercase tracking-[0.18em] mb-5">
-                Warm Home Journal
-              </span>
-              <h1 class="font-editorial text-4xl sm:text-5xl md:text-6xl text-charcoal leading-[1.15] tracking-tight max-w-3xl mx-auto">
-                Slow living &amp; <span class="italic text-terracotta">cozy spaces</span> designed to feel like home.
-              </h1>
-              <p class="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto">
-                Thoughtful interior guides, warm color palettes, soft lighting ideas, and everyday home inspiration curated for calm, lived-in spaces.
-              </p>
-              <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a href="#kitchens" data-route="kitchens"
-                   class="px-6 py-3 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaDark transition-colors shadow-sm">
-                  Explore Room Guides
-                </a>
-                <a href="#about" data-route="about"
-                   class="px-6 py-3 rounded-full bg-cream border border-borderWarm text-charcoal text-sm font-medium hover:bg-linen transition-colors">
-                  About the Journal
-                </a>
-              </div>
-            </div>
-          </section>
+    function renderHome() {
+      const cardsHtml = Object.values(CATEGORIES).map(cat => `
+        <article class="card" onclick="location.hash='#${cat.id}'">
+          <div class="card-img-wrap">
+            <img src="${cat.heroImg}" alt="${cat.title}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-tag">${cat.tag}</div>
+            <h3>${cat.title}</h3>
+            <p>${cat.excerpt}</p>
+            <span class="card-meta">Explore guide &rarr;</span>
+          </div>
+        </article>
+      `).join('');
 
-          <!-- Categories Grid -->
-          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-1.5">Browse by Space</p>
-                <h2 class="font-editorial text-3xl sm:text-4xl text-charcoal">Five Corners of a Cozy Home</h2>
-              </div>
-              <p class="text-sm text-muted max-w-xs">Simple, practical ideas to soften your everyday rooms.</p>
-            </div>
+      app.innerHTML = `
+        <section class="hero">
+          <span class="eyebrow">Curated Home Inspiration</span>
+          <h1>Warm, Lived-In Spaces for Everyday Living</h1>
+          <p>Thoughtful interior guides, earthy palettes, sunlit desk setups, and quiet coffee corners curated to make home feel calm and personal.</p>
+        </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              ${CATEGORY_LIST.map(cat => `
-                <a href="#${cat.id}" data-route="${cat.id}"
-                   class="group flex flex-col bg-cream rounded-2xl border border-borderWarm overflow-hidden hover:border-terracotta/50 transition-all hover:shadow-md">
-                  <div class="aspect-[4/3] overflow-hidden bg-linen">
-                    <img src="${cat.heroImg}" alt="${cat.title}" loading="lazy" onerror="${imgFallback(cat.title)}"
-                         class="w-full h-full object-cover img-zoom" />
-                  </div>
-                  <div class="p-6 flex flex-col flex-grow">
-                    <div class="flex items-center justify-between text-xs text-muted mb-2">
-                      <span class="font-medium text-sage">${cat.tag}</span>
-                      <span>${cat.readTime}</span>
-                    </div>
-                    <h3 class="font-editorial text-2xl text-charcoal group-hover:text-terracotta transition-colors">
-                      ${cat.title}
-                    </h3>
-                    <p class="mt-2.5 text-sm text-muted leading-relaxed flex-grow">
-                      ${cat.excerpt}
-                    </p>
-                    <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta">
-                      Read Guide
-                      <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </span>
-                  </div>
-                </a>
-              `).join('')}
-            </div>
+        <div class="ad-slot">Advertisement Space (Ready for Google AdSense)</div>
 
-            <!-- Organic AdSense Placeholder -->
-            ${renderAdPlaceholder('Advertisement Space — AdSense Ready (Responsive Display Unit)')}
-          </section>
-
-          <!-- Latest Editorial Guides -->
-          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-            <div class="bg-linen/60 border border-borderWarm rounded-3xl p-6 sm:p-10">
-              <div class="max-w-xl mb-8">
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage mb-1.5">Editor's Picks</p>
-                <h2 class="font-editorial text-3xl text-charcoal">Latest Editorial Guides</h2>
-              </div>
-
-              <div class="divide-y divide-borderWarm">
-                ${CATEGORY_LIST.slice(0, 3).map((cat, idx) => `
-                  <a href="#${cat.id}" data-route="${cat.id}"
-                     class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
-                    <div class="flex items-start gap-4">
-                      <span class="font-editorial text-2xl text-terracotta/60 w-8 shrink-0">0${idx + 1}</span>
-                      <div>
-                        <h3 class="font-editorial text-xl sm:text-2xl text-charcoal group-hover:text-terracotta transition-colors">
-                          How to Create ${cat.title} That Feel Effortlessly Inviting
-                        </h3>
-                        <p class="mt-1 text-sm text-muted line-clamp-2 max-w-2xl">${cat.excerpt}</p>
-                      </div>
-                    </div>
-                    <span class="shrink-0 text-xs font-medium text-muted bg-cream px-3 py-1.5 rounded-full border border-borderWarm">
-                      ${cat.readTime}
-                    </span>
-                  </a>
-                `).join('')}
-              </div>
-            </div>
-          </section>
-        </div>
+        <section class="cards-grid">
+          ${cardsHtml}
+        </section>
       `;
     }
 
-    /**
-     * Render a Category / Full Article Guide
-     */
-    function renderCategoryView(cat) {
-      return `
-        <article class="view-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8">
-          <!-- Breadcrumb -->
-          <div class="flex items-center gap-2 text-xs text-muted mb-6">
-            <a href="#home" data-route="home" class="hover:text-terracotta transition-colors">Home</a>
-            <span>/</span>
-            <span class="text-charcoal font-medium">${cat.shortTitle}</span>
+    function renderCategory(cat) {
+      const sectionsHtml = cat.sections.map(sec => `
+        <div class="article-section">
+          <h2>${sec.heading}</h2>
+          <p>${sec.text}</p>
+        </div>
+      `).join('');
+
+      const galleryHtml = cat.gallery.map(item => `
+        <figure class="gallery-item">
+          <img src="${item.img}" alt="${item.caption}" loading="lazy" />
+          <figcaption class="gallery-caption">${item.caption}</figcaption>
+        </figure>
+      `).join('');
+
+      app.innerHTML = `
+        <article class="article-view">
+          <a class="back-link" href="#home">&larr; Back to all guides</a>
+
+          <div class="article-header">
+            <div class="card-tag">${cat.tag}</div>
+            <h1>${cat.title}</h1>
+            <div class="article-meta">${cat.readTime} &bull; Curated by Cozy Spaces &amp; Finds</div>
           </div>
 
-          <!-- Article Header -->
-          <header class="text-center max-w-2xl mx-auto mb-10">
-            <span class="inline-block px-3 py-1 rounded-full bg-sage/15 text-sage text-xs font-semibold uppercase tracking-[0.16em] mb-4">
-              ${cat.tag} &bull; ${cat.readTime}
-            </span>
-            <h1 class="font-editorial text-3xl sm:text-5xl text-charcoal leading-tight">
-              ${cat.title}
-            </h1>
-            <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed">
-              ${cat.intro}
-            </p>
-          </header>
+          <img class="article-hero" src="${cat.heroImg}" alt="${cat.title}" />
 
-          <!-- Featured Image -->
-          <div class="aspect-[16/10] w-full rounded-3xl overflow-hidden border border-borderWarm bg-linen mb-12">
-            <img src="${cat.heroImg}" alt="${cat.title}" onerror="${imgFallback(cat.title)}"
-                 class="w-full h-full object-cover" />
+          <p class="article-intro">${cat.intro}</p>
+
+          <div class="ad-slot">Advertisement Space (In-Article Slot)</div>
+
+          ${sectionsHtml}
+
+          <h2 class="gallery-heading">Inspiration Gallery</h2>
+          <div class="gallery-grid">
+            ${galleryHtml}
           </div>
 
-          <!-- Structured Editorial Content (First half) -->
-          <div class="space-y-8 text-base leading-[1.85] text-charcoal/90 max-w-2xl mx-auto">
-            ${cat.sections.slice(0, 2).map(sec => `
-              <section>
-                <h2 class="font-editorial text-2xl sm:text-3xl text-charcoal mb-3">${sec.heading}</h2>
-                <p>${sec.text}</p>
-              </section>
-            `).join('')}
-          </div>
-
-          <!-- In-Article AdSense Placeholder -->
-          <div class="max-w-2xl mx-auto">
-            ${renderAdPlaceholder('Advertisement Space — In-Article AdSense Ready')}
-          </div>
-
-          <!-- Structured Editorial Content (Second half) -->
-          <div class="space-y-8 text-base leading-[1.85] text-charcoal/90 max-w-2xl mx-auto">
-            ${cat.sections.slice(2).map(sec => `
-              <section>
-                <h2 class="font-editorial text-2xl sm:text-3xl text-charcoal mb-3">${sec.heading}</h2>
-                <p>${sec.text}</p>
-              </section>
-            `).join('')}
-          </div>
-
-          <!-- Inspiration Gallery (Easy to swap with Cloudinary URLs) -->
-          <section class="mt-14 pt-12 border-t border-borderWarm">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-1">Visual Inspiration</p>
-                <h2 class="font-editorial text-2xl sm:text-3xl text-charcoal">Curated ${cat.shortTitle} Finds</h2>
-              </div>
-              <p class="text-xs text-muted">Save your favorite look on Pinterest</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              ${cat.gallery.map(item => `
-                <figure class="group bg-cream rounded-2xl border border-borderWarm overflow-hidden">
-                  <div class="aspect-[4/5] overflow-hidden bg-linen">
-                    <img src="${item.img}" alt="${item.caption}" loading="lazy" onerror="${imgFallback(cat.shortTitle)}"
-                         class="w-full h-full object-cover img-zoom" />
-                  </div>
-                  <figcaption class="p-4 text-xs sm:text-sm text-muted leading-relaxed">
-                    ${item.caption}
-                  </figcaption>
-                </figure>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- Next Guide Navigation -->
-          <div class="mt-14 pt-8 border-t border-borderWarm flex flex-wrap items-center justify-between gap-4">
-            <a href="#home" data-route="home" class="text-sm font-medium text-muted hover:text-terracotta transition-colors">
-              &larr; Back to All Guides
-            </a>
-            <div class="flex flex-wrap gap-2">
-              ${CATEGORY_LIST.filter(c => c.id !== cat.id).slice(0, 3).map(c => `
-                <a href="#${c.id}" data-route="${c.id}"
-                   class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-linen border border-borderWarm text-charcoal hover:border-terracotta transition-colors">
-                  ${c.shortTitle}
-                </a>
-              `).join('')}
-            </div>
-          </div>
+          <div class="ad-slot" style="margin-top: 40px;">Advertisement Space (End of Guide Slot)</div>
         </article>
       `;
     }
 
-    /**
-     * Render About Page
-     */
-    function renderAboutView() {
-      return `
-        <section class="view-section max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage mb-3">Our Story</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-6">About Cozy Spaces &amp; Finds</h1>
-          <div class="space-y-5 text-base leading-[1.85] text-charcoal/90">
-            <p>
-              <strong>Cozy Spaces &amp; Finds</strong> is an independent digital interior journal created for people who believe a home should feel calm, warm, and genuinely lived-in—not like a sterile showroom.
-            </p>
-            <p>
-              Born out of a growing community of design lovers on Pinterest (<a href="https://www.pinterest.com/c0zyspacesfinds/" target="_blank" rel="noopener noreferrer" class="text-terracotta underline underline-offset-4">@c0zyspacesfinds</a>), our editorial guides focus on accessible styling choices: warm lighting, earthy color palettes, natural woods, layered textiles, and small daily rituals that turn ordinary rooms into peaceful retreats.
-            </p>
-            <p>
-              Every room guide is curated with simplicity in mind, helping you make thoughtful updates to your kitchen, living room, home office, bedroom, or morning coffee corner without chasing fleeting trends.
-            </p>
-          </div>
-        </section>
-      `;
-    }
-
-    /**
-     * Render Contact Page (Interactive without page reload or alert)
-     */
-    function renderContactView() {
-      return `
-        <section class="view-section max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage mb-3">Get in Touch</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-4">Contact Us</h1>
-          <p class="text-base text-muted leading-relaxed mb-8">
-            Have a question, collaboration idea, or cozy space you would like us to feature? Send a note below or email us directly at
-            <span class="font-medium text-charcoal">hello@cozyspacesfinds.com</span>.
-          </p>
-
-          <form id="contact-form" class="bg-cream border border-borderWarm rounded-3xl p-6 sm:p-8 space-y-5">
-            <div>
-              <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Name</label>
-              <input id="contact-name" type="text" required placeholder="Your name"
-                     class="w-full px-4 py-3 rounded-xl bg-linen/50 border border-borderWarm text-sm text-charcoal focus:outline-none focus:border-terracotta transition-colors" />
-            </div>
-            <div>
-              <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Email</label>
-              <input id="contact-email" type="email" required placeholder="you@example.com"
-                     class="w-full px-4 py-3 rounded-xl bg-linen/50 border border-borderWarm text-sm text-charcoal focus:outline-none focus:border-terracotta transition-colors" />
-            </div>
-            <div>
-              <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Message</label>
-              <textarea id="contact-message" rows="4" required placeholder="Tell us how we can help..."
-                        class="w-full px-4 py-3 rounded-xl bg-linen/50 border border-borderWarm text-sm text-charcoal focus:outline-none focus:border-terracotta transition-colors resize-none"></textarea>
-            </div>
-            <button type="submit"
-                    class="w-full sm:w-auto px-7 py-3 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaDark transition-colors">
-              Send Message
-            </button>
-            <div id="contact-feedback" class="hidden p-4 rounded-xl bg-sage/15 border border-sage/30 text-sm text-charcoal">
-              Thank you for reaching out! Your message has been received. (Note: connect a form service like Formspree when you deploy live.)
-            </div>
-          </form>
-        </section>
-      `;
-    }
-
-    /**
-     * Render Privacy Policy Page (AdSense-Friendly Template)
-     */
-    function renderPrivacyView() {
-      return `
-        <section class="view-section max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage mb-3">Legal</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-3">Privacy Policy</h1>
-          <p class="text-xs text-muted mb-8">Last updated: December 2026</p>
-
-          <div class="space-y-6 text-sm sm:text-base leading-[1.8] text-charcoal/90">
-            <p>
-              At <strong>Cozy Spaces &amp; Finds</strong>, we respect your privacy. This Privacy Policy explains how information may be collected, used, and protected when you visit our website.
-            </p>
-            <div>
-              <h2 class="font-editorial text-2xl text-charcoal mb-2">1. Information We Collect</h2>
-              <p>
-                We do not require you to create an account to browse our articles. If you voluntarily contact us through our contact form or email, we may collect your name and email address solely to respond to your inquiry.
-              </p>
-            </div>
-            <div>
-              <h2 class="font-editorial text-2xl text-charcoal mb-2">2. Cookies &amp; Third-Party Advertising</h2>
-              <p>
-                We may partner with third-party advertising networks, including Google AdSense, to display relevant advertisements. Google and its partners use cookies (such as the DART cookie) to serve ads based on a visitor's prior visits to this site or other websites.
-              </p>
-              <p class="mt-2">
-                Visitors may opt out of personalized advertising by visiting Google's Ads Settings at <span class="underline">adssettings.google.com</span>.
-              </p>
-            </div>
-            <div>
-              <h2 class="font-editorial text-2xl text-charcoal mb-2">3. External Links</h2>
-              <p>
-                Our site may contain links to external platforms such as Pinterest. We are not responsible for the privacy practices or content of third-party websites.
-              </p>
-            </div>
-            <div>
-              <h2 class="font-editorial text-2xl text-charcoal mb-2">4. Contact</h2>
-              <p>
-                If you have questions about this Privacy Policy, please email us at <span class="font-medium text-charcoal">hello@cozyspacesfinds.com</span>.
-              </p>
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    /**
-     * Client-side Router
-     */
-    const appContent = document.getElementById('app-content');
-
-    function navigateTo(routeKey, updateHash = true) {
-      const cleanRoute = (routeKey || 'home').replace(/^#/, '');
-
-      if (cleanRoute === 'home') {
-        appContent.innerHTML = renderHomeView();
-      } else if (CATEGORIES[cleanRoute]) {
-        appContent.innerHTML = renderCategoryView(CATEGORIES[cleanRoute]);
-      } else if (cleanRoute === 'about') {
-        appContent.innerHTML = renderAboutView();
-      } else if (cleanRoute === 'contact') {
-        appContent.innerHTML = renderContactView();
-        bindContactForm();
-      } else if (cleanRoute === 'privacy') {
-        appContent.innerHTML = renderPrivacyView();
-      } else {
-        appContent.innerHTML = renderHomeView();
+    function renderStaticPage(type) {
+      if (type === 'about') {
+        app.innerHTML = `
+          <section class="page-view">
+            <a class="back-link" href="#home">&larr; Back to Home</a>
+            <h1>About Cozy Spaces &amp; Finds</h1>
+            <p>Cozy Spaces &amp; Finds is a visual journal dedicated to warm, lived-in interiors, earthy color palettes, and approachable home styling ideas.</p>
+            <p>From sunlit kitchens and calm workspaces to layered bedrooms and quiet morning coffee corners, every guide focuses on practical textures, natural light, and timeless comfort rather than fleeting trends.</p>
+          </section>
+        `;
+      } else if (type === 'contact') {
+        app.innerHTML = `
+          <section class="page-view">
+            <a class="back-link" href="#home">&larr; Back to Home</a>
+            <h1>Contact</h1>
+            <p>Have a question, collaboration inquiry, or interior styling suggestion? We would love to hear from you.</p>
+            <p>You can reach us anytime via Pinterest messages at <strong>@c0zyspacesfinds</strong> or by email at <strong>hello@cozyspacesfinds.com</strong>.</p>
+          </section>
+        `;
+      } else if (type === 'privacy') {
+        app.innerHTML = `
+          <section class="page-view">
+            <a class="back-link" href="#home">&larr; Back to Home</a>
+            <h1>Privacy Policy</h1>
+            <p>Last updated: December 2026.</p>
+            <h2>Information &amp; Cookies</h2>
+            <p>Cozy Spaces &amp; Finds respects your privacy. We do not collect personal information directly unless you choose to contact us. Third-party advertising partners, such as Google AdSense, may use cookies to serve relevant ads based on your prior visits to this or other websites.</p>
+            <h2>External Links</h2>
+            <p>Our guides may occasionally include links to external websites or platforms such as Pinterest. We are not responsible for the privacy practices of third-party sites.</p>
+          </section>
+        `;
       }
+    }
 
-      if (updateHash) {
-        window.location.hash = cleanRoute;
-      }
-
-      // Highlight active desktop nav link
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('data-route') === cleanRoute);
+    function router() {
+      const hash = (location.hash || '#home').replace('#', '');
+      document.querySelectorAll('#top-nav a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-route') === hash);
       });
 
-      // Close mobile drawer if open
-      closeMobileMenu();
-
-      // Scroll smoothly back to top
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function bindContactForm() {
-      const form = document.getElementById('contact-form');
-      const feedback = document.getElementById('contact-feedback');
-      if (!form || !feedback) return;
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        feedback.classList.remove('hidden');
-        form.reset();
-      });
-    }
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('icon-open');
-    const iconClose = document.getElementById('icon-close');
-
-    function closeMobileMenu() {
-      mobileMenu.classList.add('hidden');
-      iconOpen.classList.remove('hidden');
-      iconClose.classList.add('hidden');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-    }
-
-    mobileMenuBtn.addEventListener('click', () => {
-      const isHidden = mobileMenu.classList.contains('hidden');
-      if (isHidden) {
-        mobileMenu.classList.remove('hidden');
-        iconOpen.classList.add('hidden');
-        iconClose.classList.remove('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      if (CATEGORIES[hash]) {
+        renderCategory(CATEGORIES[hash]);
+      } else if (hash === 'about' || hash === 'contact' || hash === 'privacy') {
+        renderStaticPage(hash);
       } else {
-        closeMobileMenu();
+        renderHome();
       }
-    });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
-    // Global delegated navigation handler
-    document.addEventListener('click', (e) => {
-      const routeEl = e.target.closest('[data-route]');
-      if (!routeEl) return;
-      e.preventDefault();
-      navigateTo(routeEl.getAttribute('data-route'), true);
-    });
-
-    // Support browser back/forward buttons
-    window.addEventListener('hashchange', () => {
-      navigateTo(window.location.hash || 'home', false);
-    });
-
-    // Initial load
-    window.addEventListener('DOMContentLoaded', () => {
-      navigateTo(window.location.hash || 'home', false);
-    });
+    window.addEventListener('hashchange', router);
+    window.addEventListener('DOMContentLoaded', router);
   </script>
 </body>
 </html>
